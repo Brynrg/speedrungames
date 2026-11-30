@@ -64,5 +64,5 @@ test("published catalog retains old slugs for run history while hiding only the 
     assert.deepEqual(actual.find((game) => game.slug === slug).status, "archived");
     assert.equal(actual.find((game) => game.slug === slug).redirectTo, target.playUrl);
   }
-  assert.equal(buildRedirectLines([], actual).filter((line) => line.startsWith("/")).length, 6);
+  assert.equal(buildRedirectLines([], actual).filter((line) => line.startsWith("/")).length, 10);
 });

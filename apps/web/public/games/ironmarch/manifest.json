@@ -5,7 +5,7 @@
   "repo": "Brynrg/ironmarch",
   "playUrl": "/games/ironmarch/",
   "category": "strategy",
-  "status": "live",
+  "status": "archived",
   "framework": "vanilla",
   "supportsMobile": false,
   "version": "1.0.0",
@@ -13,5 +13,7 @@
   "buildHash": "111251f2c70c7778af4bc12aecadfdb4eb7d166d9f10de6426f377096360b9d7",
   "buildTimestamp": "2026-08-14T05:24:00.628Z",
   "lastUpdated": "2026-08-14T05:24:00.628Z",
-  "emoji": "⚔️"
+  "emoji": "⚔️",
+  "hidden": true,
+  "redirectTo": "/games/openwar/"
 }

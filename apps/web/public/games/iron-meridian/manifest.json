@@ -5,7 +5,7 @@
   "repo": "Brynrg/iron-meridian",
   "playUrl": "/games/iron-meridian/",
   "category": "strategy",
-  "status": "live",
+  "status": "archived",
   "framework": "vite-canvas2d",
   "supportsMobile": false,
   "version": "1.1.0",
@@ -15,5 +15,7 @@
   "lastUpdated": "2026-09-06T04:27:14.445Z",
   "emoji": "🪖",
   "multiplayer": "p2p",
-  "multiplayerProvider": "webrtc"
+  "multiplayerProvider": "webrtc",
+  "hidden": true,
+  "redirectTo": "/games/shard-dominion/"
 }
