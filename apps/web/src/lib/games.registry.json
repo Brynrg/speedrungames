@@ -28,34 +28,6 @@
     "emoji": "🟢"
   },
   {
-    "slug": "iron-meridian",
-    "title": "Iron Meridian",
-    "description": "Cold-war alternate-history RTS built to parity with the 1996 Westwood classic: ore economy, construction-yard base building, two factions with full ground, air and naval rosters, superweapons, fog of war, 28-mission campaign, skirmish AI on 16 maps, saves, replays, and peer-to-peer lockstep multiplayer. Original factions, art, and audio.",
-    "repo": "Brynrg/iron-meridian",
-    "playUrl": "/games/iron-meridian/",
-    "category": "strategy",
-    "status": "live",
-    "framework": "vite-canvas2d",
-    "supportsMobile": false,
-    "version": "1.1.0",
-    "lastUpdated": "2026-09-06T04:27:14.445Z",
-    "emoji": "🪖"
-  },
-  {
-    "slug": "ironmarch",
-    "title": "Ironmarch",
-    "description": "Warcraft-1-style real-time strategy. Command the Human Alliance against an Orc Horde AI: harvest gold and lumber, build a base (Town Hall, Farm, Barracks, Blacksmith, Guard Tower), train Peasants, Footmen, Archers and Knights, scout under fog of war, and destroy the enemy base before their raiders destroy yours.",
-    "repo": "Brynrg/ironmarch",
-    "playUrl": "/games/ironmarch/",
-    "category": "strategy",
-    "status": "live",
-    "framework": "vanilla",
-    "supportsMobile": false,
-    "version": "1.0.0",
-    "lastUpdated": "2026-08-14T05:24:00.628Z",
-    "emoji": "⚔️"
-  },
-  {
     "slug": "line-tower-wars",
     "title": "Line Tower Wars",
     "description": "Standalone web Line Tower Wars, inspired by the Warcraft 3 custom map — build a maze, leak creeps to your opponent.",
@@ -138,6 +110,38 @@
     "version": "1.4.0",
     "lastUpdated": "2026-11-22T18:18:39.906Z",
     "emoji": "🛡️"
+  },
+  {
+    "slug": "iron-meridian",
+    "title": "Iron Meridian",
+    "description": "Cold-war alternate-history RTS built to parity with the 1996 Westwood classic: ore economy, construction-yard base building, two factions with full ground, air and naval rosters, superweapons, fog of war, 28-mission campaign, skirmish AI on 16 maps, saves, replays, and peer-to-peer lockstep multiplayer. Original factions, art, and audio.",
+    "repo": "Brynrg/iron-meridian",
+    "playUrl": "/games/iron-meridian/",
+    "category": "strategy",
+    "status": "archived",
+    "framework": "vite-canvas2d",
+    "supportsMobile": false,
+    "version": "1.1.0",
+    "lastUpdated": "2026-09-06T04:27:14.445Z",
+    "emoji": "🪖",
+    "hidden": true,
+    "redirectTo": "/games/shard-dominion/"
+  },
+  {
+    "slug": "ironmarch",
+    "title": "Ironmarch",
+    "description": "Warcraft-1-style real-time strategy. Command the Human Alliance against an Orc Horde AI: harvest gold and lumber, build a base (Town Hall, Farm, Barracks, Blacksmith, Guard Tower), train Peasants, Footmen, Archers and Knights, scout under fog of war, and destroy the enemy base before their raiders destroy yours.",
+    "repo": "Brynrg/ironmarch",
+    "playUrl": "/games/ironmarch/",
+    "category": "strategy",
+    "status": "archived",
+    "framework": "vanilla",
+    "supportsMobile": false,
+    "version": "1.0.0",
+    "lastUpdated": "2026-08-14T05:24:00.628Z",
+    "emoji": "⚔️",
+    "hidden": true,
+    "redirectTo": "/games/openwar/"
   },
   {
     "slug": "shard-dominion-v2",
