@@ -237,6 +237,7 @@ const leakWeight = (en) =>
   // ramp only starts biting on the second time round.
   * Math.min(LAP_RAMP_CAP, Math.pow(LAP_RAMP, Math.max(0, (en.laps || 0) - 1)));
 const PB_KEY = "speedrungames:green-circle-td:pb:v3";  // v3 rules — not comparable to v2 times
+const SPEED_KEY = "speedrungames:green-circle-td:speed:v3";  // 1×/2×/3× chosen speed, restored on load
 const MIN_ZOOM = 0.35, MAX_ZOOM = 2.2;
 
 const DIFFICULTY = {
@@ -606,10 +607,16 @@ class Game {
       tb.appendChild(b);
     }
     document.getElementById("startWave").onclick = () => this.startNextWave();
+    // Restore the last chosen speed so a refresh doesn't drop back to 1×.
+    try {
+      const v = +localStorage.getItem(SPEED_KEY);
+      if (v === 1 || v === 2 || v === 3) this.speed = v;
+    } catch { /* private mode */ }
     document.querySelectorAll("#speedSeg .seg-btn").forEach((b) => {
       b.onclick = () => {
         if (this.net) { this.net.send({ t: "speed", v: +b.dataset.speed }); return; } // host-only, server enforces
         this.speed = +b.dataset.speed; this.syncSpeedSeg();
+        try { localStorage.setItem(SPEED_KEY, String(this.speed)); } catch {}
       };
     });
     this.syncSpeedSeg();
@@ -2048,13 +2055,17 @@ class Game {
       ctx.globalAlpha = 1;
     }
 
-    // build hover preview
+    // build hover preview — a tower is always selected (digits 1-0 / Escape fall back to Basic),
+    // so valid cells light up on hover as a placement affordance.
     if (this.hoverWorld && this.state === "running") {
       const { c, r } = this.cellOf(this.hoverWorld.x, this.hoverWorld.y);
       const def = TOWERS[this.selected];
+      if (!def) return;
       const ok = this.gold >= def.cost && this.cellBuildable(c, r);
       ctx.fillStyle = ok ? "rgba(232,197,71,.22)" : "rgba(161,58,46,.28)";
       ctx.fillRect(c * CELL, r * CELL, CELL, CELL);
+      ctx.strokeStyle = ok ? "rgba(232,197,71,.75)" : "rgba(161,58,46,.8)"; ctx.lineWidth = 1.5;
+      ctx.strokeRect(c * CELL + 1.5, r * CELL + 1.5, CELL - 3, CELL - 3);
       const ctr = this.cellCenter(c, r);
       if (ok && def.range > 0) {
         ctx.strokeStyle = "rgba(232,197,71,.28)"; ctx.lineWidth = 1;
