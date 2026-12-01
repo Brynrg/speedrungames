@@ -112,6 +112,20 @@
     "emoji": "🛡️"
   },
   {
+    "slug": "tower-wars-2",
+    "title": "Tower Wars II",
+    "description": "Branching tower upgrades, balanced enemy waves, and a fresh take on maze TD.",
+    "repo": "Brynrg/app-tower-game",
+    "playUrl": "/games/tower-wars-2/",
+    "category": "tower-defense",
+    "status": "live",
+    "framework": "vite",
+    "supportsMobile": false,
+    "version": "1.0.0",
+    "lastUpdated": "2026-05-29T00:00:00.000Z",
+    "emoji": "🏰"
+  },
+  {
     "slug": "iron-meridian",
     "title": "Iron Meridian",
     "description": "Cold-war alternate-history RTS built to parity with the 1996 Westwood classic: ore economy, construction-yard base building, two factions with full ground, air and naval rosters, superweapons, fog of war, 28-mission campaign, skirmish AI on 16 maps, saves, replays, and peer-to-peer lockstep multiplayer. Original factions, art, and audio.",
@@ -190,19 +204,5 @@
     "emoji": "⚔️",
     "hidden": true,
     "redirectTo": "/games/shard-dominion/"
-  },
-  {
-    "slug": "tower-wars-2",
-    "title": "Tower Wars II",
-    "description": "Branching tower upgrades, balanced enemy waves, and a fresh take on maze TD.",
-    "repo": "Brynrg/app-tower-game",
-    "playUrl": "/games/tower-wars-2/",
-    "category": "tower-defense",
-    "status": "archived",
-    "framework": "vite",
-    "supportsMobile": false,
-    "version": "1.0.0",
-    "lastUpdated": "2026-05-29T00:00:00.000Z",
-    "emoji": "🏰"
   }
 ]
