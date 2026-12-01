@@ -75,7 +75,7 @@ export function syncUi() {
   if (nextWaveBtn) {
     const nextWaveLocked = game.gameOver || game.waveActive || game.menuOpen;
     nextWaveBtn.disabled = nextWaveLocked;
-    nextWaveBtn.querySelector("strong").textContent = nextWaveLocked ? "Locked" : "Start";
+    nextWaveBtn.querySelector("strong").textContent = nextWaveLocked ? "Locked until wave clears" : "Start";
   }
   if (menuBtn) {
     menuBtn.classList.toggle("active", game.menuOpen);
