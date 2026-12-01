@@ -212,6 +212,17 @@ canvas {
   color: var(--gold);
 }
 
+/* HUD is ~526px wide on the board canvas — bump Gold/Lives/Score (and
+   Wave, same chip type) one step. Scoped to .hud-bar so panels/minimap
+   keep their sizes. */
+.hud-bar .card span {
+  font-size: 0.67rem;
+}
+
+.hud-bar .card strong {
+  font-size: 0.95rem;
+}
+
 /* Wave counter poster-plate treatment: a stamped double-border medallion
    look that reads as a plate riveted onto the HUD, not just another stat. */
 .wave-plate {

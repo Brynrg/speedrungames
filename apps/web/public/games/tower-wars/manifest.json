@@ -8,10 +8,10 @@
   "status": "live",
   "framework": "vanilla",
   "supportsMobile": true,
-  "version": "1.4.0",
-  "sourceCommit": "2bcf227ac355a089b9bfcb693f74c4af5da7601e",
-  "buildHash": "0f29928eebcc8a7ec44cc929f3c04855c66dffdf8245de58b5b9c5902cc10de3",
-  "buildTimestamp": "2026-11-22T18:18:39.906Z",
-  "lastUpdated": "2026-11-22T18:18:39.906Z",
+  "version": "1.4.1",
+  "sourceCommit": "fbdfa5a57ec0ea39fb4988120aed661110ac56a1",
+  "buildHash": "2d44f5f8451b6bc2d4ca734cac1b6e3c283e30767799f3d47f1c710f7c4f4f38",
+  "buildTimestamp": "2026-12-01T05:09:27.742Z",
+  "lastUpdated": "2026-12-01T05:09:27.742Z",
   "emoji": "🛡️"
 }
