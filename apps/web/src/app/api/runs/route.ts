@@ -3,6 +3,10 @@
 //  GET  /api/runs?game=<slug>&limit=<n>  → list runs (filtered by slug if given)
 //  POST /api/runs                        → submit a run
 //
+// Games listed in @/lib/run-verifiers must send a `replay` with each run. The
+// server re-simulates it and stores the time it reproduces (`verified: true`),
+// not the time the client claims. Other games are stored as submitted.
+//
 // Storage: Netlify Blobs, one blob per run, key = `<reverseTs>-<id>` so
 // lexicographic listing returns newest-first. This avoids any read-modify-
 // write race on concurrent writes.
@@ -13,6 +17,7 @@
 import { NextResponse } from "next/server";
 import { getStore, getDeployStore } from "@netlify/blobs";
 import { games } from "@/lib/games";
+import { getVerifier, verifyReplay } from "@/lib/run-verifiers";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +27,7 @@ const DEFAULT_LIMIT = 50;
 const MAX_MS = 86_400_000; // 24h sanity cap
 const MAX_RUNNER_LEN = 32;
 const MAX_SPLITS = 100;
+const MAX_BODY_BYTES = 512 * 1024; // a replay is an input log, well under this
 
 // When filtering by game, scan up to this many recent blobs to find matches.
 const FILTER_SCAN_CAP = 500;
@@ -38,6 +44,10 @@ interface Run {
   runner?: string;
   splits?: RunSplit[];
   achievedAt: number;
+  /** Set when the server reproduced this time from the run's replay. */
+  verified?: true;
+  /** Game version the replay was simulated with. */
+  version?: string;
 }
 
 const VALID_SLUGS = new Set(games.map((g) => g.slug));
@@ -120,14 +130,18 @@ function sanitizeSplits(input: unknown): RunSplit[] | undefined {
 export async function POST(req: Request) {
   let body: unknown;
   try {
-    body = await req.json();
+    const text = await req.text();
+    if (text.length > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: "body too large" }, { status: 413 });
+    }
+    body = JSON.parse(text);
   } catch {
     return NextResponse.json({ error: "invalid JSON" }, { status: 400 });
   }
 
   const b = (body ?? {}) as Record<string, unknown>;
   const slug = typeof b.slug === "string" ? b.slug : "";
-  const ms = Number(b.ms);
+  let ms = Number(b.ms);
   const runner =
     typeof b.runner === "string" && b.runner.trim()
       ? b.runner.trim().slice(0, MAX_RUNNER_LEN)
@@ -147,11 +161,24 @@ export async function POST(req: Request) {
     );
   }
 
+  // Verifiable games: the replay decides the time, and it must reproduce a win.
+  let verifiedVersion: string | undefined;
+  const verifier = await getVerifier(slug);
+  if (verifier) {
+    const outcome = verifyReplay(verifier, b.replay);
+    if (!outcome.ok) {
+      return NextResponse.json({ error: outcome.error }, { status: outcome.status });
+    }
+    ms = outcome.ms;
+    verifiedVersion = outcome.version;
+  }
+
   const run: Run = {
     id: crypto.randomUUID(),
     slug,
     ms: Math.round(ms),
     achievedAt: Date.now(),
+    ...(verifiedVersion ? { verified: true as const, version: verifiedVersion } : {}),
     ...(runner ? { runner } : {}),
     ...(splits ? { splits } : {}),
   };
