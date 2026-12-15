@@ -1,0 +1,19 @@
+{
+  "slug": "farmstead",
+  "title": "Farmstead",
+  "description": "A cozy farm simulator: four seasons, three crops, hungry hens, and a tight little economy.",
+  "repo": "Brynrg/game-farmstead",
+  "playUrl": "/games/farmstead/",
+  "category": "arcade",
+  "status": "live",
+  "framework": "vite",
+  "supportsMobile": true,
+  "version": "0.1.0",
+  "sourceCommit": "a016125096b4bcc0c73c76b8eaacaf3f2ac1d70c",
+  "buildHash": "ba9fd8f5bedb920649740d92a0f6ea1e8ef93f588d957e9643c885fe7be0b998",
+  "buildTimestamp": "2026-12-15T19:10:43.137Z",
+  "lastUpdated": "2026-12-15T19:10:43.137Z",
+  "emoji": "🌾",
+  "assetsDocumented": true,
+  "assetLicenseSummary": "Background and hen sprite generated for this game with FLUX.2 klein 4B (Apache-2.0); see ASSETS.md."
+}

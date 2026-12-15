@@ -14,6 +14,20 @@
     "emoji": "🔥"
   },
   {
+    "slug": "farmstead",
+    "title": "Farmstead",
+    "description": "A cozy farm simulator: four seasons, three crops, hungry hens, and a tight little economy.",
+    "repo": "Brynrg/game-farmstead",
+    "playUrl": "/games/farmstead/",
+    "category": "arcade",
+    "status": "live",
+    "framework": "vite",
+    "supportsMobile": true,
+    "version": "0.1.0",
+    "lastUpdated": "2026-12-15T19:10:43.137Z",
+    "emoji": "🌾"
+  },
+  {
     "slug": "green-circle-td",
     "title": "Green Circle TD",
     "description": "Maze tower defense: creeps circle in from four corners to the center, passing every position. TRUE ONLINE MULTIPLAYER (2-4 players): WC3-style lobby with 4-letter room codes, authoritative server, per-player build zones, a shared overrun meter. v3 ports the real WC3 map's mechanics, decompiled from the original: leaks are RECOVERABLE — a creep that gets past you keeps circling and killing it takes its weight back off the meter; a flattened armour matrix with DIVINE walls on waves 5/13/21/27 where Chaos (Void) does 20x the damage of anything else; tower DOWNGRADE to recover misallocated gold; and the full 30-wave armour schedule published up front so you can plan the build. Plus procedural turret + creep graphics, Lv1-3 upgrades and 3-way specializations, auto-advancing waves (Space to stack early), air-targeting restriction, distinct creep archetypes, local hot-seat co-op, aura towers, Mint economy tower, interest economy, 1x/2x/3x speed, and 30 waves to a multi-phase boss.",
