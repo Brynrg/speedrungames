@@ -8,10 +8,10 @@
   "status": "live",
   "framework": "vite",
   "supportsMobile": false,
-  "version": "0.7.6",
-  "sourceCommit": "5383407c1f556c744ae3381cc55c01468d6206bf",
-  "buildHash": "9640407d03282c1e4e2a5a74d0b0ae3610dc27302480c3d5469b05f774ec4bef",
-  "buildTimestamp": "2026-12-30T04:36:54.404Z",
-  "lastUpdated": "2026-12-30T04:36:54.404Z",
+  "version": "0.7.7",
+  "sourceCommit": "e58f3b51d54e6d15ed394e9af10d43c663ec47fb",
+  "buildHash": "bbf0d39b62a10539a87d57e1576efe86095ab6dc989a9ba15423b4a37b58008d",
+  "buildTimestamp": "2026-12-30T05:10:59.415Z",
+  "lastUpdated": "2026-12-30T05:10:59.415Z",
   "emoji": "🔥"
 }
