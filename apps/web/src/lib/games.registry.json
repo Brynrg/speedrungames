@@ -2,15 +2,15 @@
   {
     "slug": "cinderborn",
     "title": "Cinderborn: A Borrowed Name",
-    "description": "A four-chapter solo action RPG. Explore four regions, uncover the five houses’ stolen history, forge alliances and choose the fate of the Conclave.",
+    "description": "A Godot vertical slice. Leave Emberrest Camp, fight ash wolves on Mistwood Road, and face the Arbiter of the Crossing. The previous Canvas game stays available at /games/cinderborn/classic/.",
     "repo": "Brynrg/cinderborn",
     "playUrl": "/games/cinderborn/",
     "category": "rpg",
     "status": "live",
-    "framework": "vite",
-    "supportsMobile": false,
-    "version": "0.9.0",
-    "lastUpdated": "2026-12-30T17:49:11.342Z",
+    "framework": "other",
+    "supportsMobile": true,
+    "version": "0.11.0",
+    "lastUpdated": "2026-12-31T14:58:08.275Z",
     "emoji": "🔥"
   },
   {
